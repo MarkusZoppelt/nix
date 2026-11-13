@@ -17,6 +17,7 @@
       hyprshot
       mumble
       nautilus
+      spotify
       teamspeak6-client
       tigervnc
       wiremix

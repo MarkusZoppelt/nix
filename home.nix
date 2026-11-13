@@ -50,7 +50,6 @@ in
     ./programs/git.nix
     ./programs/jjui.nix
     ./programs/jujutsu.nix
-    ./programs/ncspot.nix
     ./programs/neovim.nix
     ./programs/nushell.nix
     ./programs/ssh.nix
