@@ -55,11 +55,6 @@
     gnome.gnome-keyring.enable = true;
     hypridle.enable = true;
 
-    dbus.packages = [
-      pkgs.gnome-keyring
-      pkgs.gcr
-    ];
-
     pulseaudio.enable = false;
     pipewire = {
       enable = true;
