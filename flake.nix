@@ -20,12 +20,6 @@
     direnv-instant.url = "github:Mic92/direnv-instant";
     # Needs the package token in /etc/nix/netrc until Rex's first public release
     rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
-    hex = {
-      url = "github:anomalyco/hex";
-      # Needs a newer rustc than 26.05 ships
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-      inputs.home-manager.follows = "home-manager";
-    };
     hokum = {
       url = "github:anomalyco/hokum";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -43,7 +37,6 @@
       llm-agents,
       direnv-instant,
       rex,
-      hex,
       hokum,
     }:
     let
@@ -61,6 +54,17 @@
           direnv-instant
           ;
       };
+      # pkgs.unstable, with the same config (allowUnfree) as pkgs
+      unstable = {
+        nixpkgs.overlays = [
+          (final: prev: {
+            unstable = import nixpkgs-unstable {
+              inherit (prev.stdenv.hostPlatform) system;
+              inherit (prev) config;
+            };
+          })
+        ];
+      };
     in
     {
       nixosConfigurations = {
@@ -71,6 +75,7 @@
           modules = [
             lanzaboote.nixosModules.lanzaboote
             ./lib/nix-settings.nix
+            unstable
             ./nixos/common.nix
             ./hosts/NixOS/configuration.nix
             (
@@ -100,17 +105,11 @@
                   ./home.nix
                   ./nixos/desktop
                   rex.homeManagerModules.default
-                  hex.homeManagerModules.default
                 ];
                 programs.rex.enable = true;
                 services.rex = {
                   enable = true;
                   tailscale.enable = true;
-                };
-                programs.hex = {
-                  enable = true;
-                  autostart = true;
-                  systemdTarget = "hyprland-session.target";
                 };
               };
             }
@@ -125,6 +124,7 @@
           system = "aarch64-darwin";
           modules = [
             ./lib/nix-settings.nix
+            unstable
             ./lib/harmonia.nix
             ./darwin.nix
             {
