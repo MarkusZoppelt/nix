@@ -20,10 +20,6 @@
     direnv-instant.url = "github:Mic92/direnv-instant";
     # Needs the package token in /etc/nix/netrc until Rex's first public release
     rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
-    hokum = {
-      url = "github:anomalyco/hokum";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
   };
 
   outputs =
@@ -37,7 +33,6 @@
       llm-agents,
       direnv-instant,
       rex,
-      hokum,
     }:
     let
       user = "mz";
@@ -81,7 +76,9 @@
             (
               { pkgs, ... }:
               let
-                hokumPkg = hokum.packages.${pkgs.stdenv.hostPlatform.system}.default;
+                # Unstable's recipe built against 26.05, so it doesn't pull in a
+                # second systemd. Use pkgs.hokum once it reaches a release.
+                hokumPkg = pkgs.callPackage "${nixpkgs-unstable}/pkgs/by-name/ho/hokum/package.nix" { };
               in
               {
                 # Notification daemon, replaces Quickshell's
