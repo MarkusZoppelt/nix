@@ -58,5 +58,13 @@
     screensaver.askForPasswordDelay = 0;
   };
 
+  networking.applicationFirewall = {
+    enable = true;
+    enableStealthMode = true;
+    blockAllIncoming = false;
+    allowSigned = true;
+    allowSignedApp = false;
+  };
+
   security.pam.services.sudo_local.touchIdAuth = true;
 }
