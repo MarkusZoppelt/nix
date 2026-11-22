@@ -38,7 +38,6 @@
     extraGroups = [
       "wheel"
       "networkmanager"
-      "input"
     ];
     # Keep user services such as the Rex server running without a login.
     linger = true;

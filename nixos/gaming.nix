@@ -43,11 +43,6 @@
     (lib.mkIf (config.gaming.enable && config.gaming.sunshine.enable) {
       users.users.${user}.extraGroups = [ "video" ];
 
-      # DS5 (uhid) emulation needs non-root access; uinput already covered by steam rules.
-      services.udev.extraRules = ''
-        KERNEL=="uhid", GROUP="input", MODE="0660", TAG+="uaccess"
-      '';
-
       services.sunshine = {
         enable = true;
         autoStart = true;
