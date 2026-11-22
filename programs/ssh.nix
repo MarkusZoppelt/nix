@@ -25,10 +25,5 @@ in
     includes = lib.optionals pkgs.stdenv.isDarwin [
       "~/.orbstack/ssh/config"
     ];
-    settings = {
-      "100.* *.ts.net alyx gordon" = {
-        ForwardAgent = true;
-      };
-    };
   };
 }
