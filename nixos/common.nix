@@ -4,9 +4,6 @@
   name',
   ...
 }:
-let
-  alyxCache = import ../lib/alyx-cache.nix;
-in
 {
   ### GENERAL CONFIGURATION ###
   nix = {
@@ -17,12 +14,6 @@ in
       options = "--delete-older-than 14d";
     };
     optimise.automatic = true;
-    settings = {
-      extra-substituters = [ alyxCache.substituter ];
-      extra-trusted-public-keys = [ alyxCache.publicKey ];
-      # Alyx is always-on; still fail fast if Harmonia is down.
-      connect-timeout = 5;
-    };
   };
 
   networking = {

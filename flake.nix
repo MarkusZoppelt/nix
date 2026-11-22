@@ -125,7 +125,6 @@
           modules = [
             ./lib/nix-settings.nix
             unstable
-            ./lib/harmonia.nix
             ./darwin.nix
             {
               nixpkgs.overlays = [
