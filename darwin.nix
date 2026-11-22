@@ -58,6 +58,12 @@
     screensaver.askForPasswordDelay = 0;
   };
 
+  services.openssh.extraConfig = ''
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    PermitRootLogin no
+  '';
+
   networking.applicationFirewall = {
     enable = true;
     enableStealthMode = true;
