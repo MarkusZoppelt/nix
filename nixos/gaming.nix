@@ -52,7 +52,8 @@
         enable = true;
         autoStart = true;
         capSysAdmin = true;
-        openFirewall = true;
+        # Tailscale only. Add the host in Moonlight by its MagicDNS name.
+        openFirewall = false;
         package = pkgs.sunshine.override {
           cudaSupport = true;
         };
