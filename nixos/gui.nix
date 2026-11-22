@@ -19,7 +19,6 @@
       nautilus
       spotify
       teamspeak6-client
-      tigervnc
       wiremix
       wl-clipboard
       wtype
