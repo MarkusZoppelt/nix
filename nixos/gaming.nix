@@ -43,6 +43,9 @@
     (lib.mkIf (config.gaming.enable && config.gaming.sunshine.enable) {
       users.users.${user}.extraGroups = [ "video" ];
 
+      # The module enables mDNS announcements, useless for a tailnet-only host.
+      services.avahi.enable = false;
+
       services.sunshine = {
         enable = true;
         autoStart = true;
