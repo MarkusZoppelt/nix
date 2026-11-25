@@ -65,23 +65,30 @@
           let
             hyprctl = lib.getExe' pkgs.hyprland "hyprctl";
             systemctl = "${config.systemd.package}/bin/systemctl";
+            # Sunshine execs each prep-cmd entry without a shell and splits it
+            # on spaces, so Lua for Hyprland goes into a script.
+            hyprEval =
+              name: lua:
+              "${pkgs.writeShellScript "hypr-${name}" "exec ${hyprctl} eval ${lib.escapeShellArg lua}"}";
+            monitor =
+              mode: scale:
+              ''hl.monitor({ output = "DP-1", mode = "${mode}", position = "auto", scale = ${scale} })'';
             # EDID-safe modes on this panel (no 1280x800). Host stays ≥1080p;
             # Moonlight on Deck still requests 1280x800 and Sunshine downscales.
-            monNative = "DP-1,3840x2160@144,auto,1.5";
-            mon1080 = "DP-1,1920x1080@60,auto,1";
-            mon1440 = "DP-1,2560x1440@120,auto,1";
-            # Sunshine execs each prep-cmd entry without a shell — one argv each.
+            monNative = hyprEval "monitor-native" (monitor "3840x2160@144" "1.5");
+            mon1080 = hyprEval "monitor-1080p" (monitor "1920x1080@60" "1");
+            mon1440 = hyprEval "monitor-1440p" (monitor "2560x1440@120" "1");
             stopIdle = {
               do = "${systemctl} --user stop hypridle.service";
               undo = "${systemctl} --user start hypridle.service";
             };
             dpmsOn = {
-              do = "${hyprctl} dispatch dpms on";
+              do = hyprEval "dpms-on" ''hl.dispatch(hl.dsp.dpms({ action = "on" }))'';
               undo = "";
             };
             setMon = mode: {
-              do = "${hyprctl} keyword monitor ${mode}";
-              undo = "${hyprctl} keyword monitor ${monNative}";
+              do = mode;
+              undo = monNative;
             };
           in
           {

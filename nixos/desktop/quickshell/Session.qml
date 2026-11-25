@@ -12,7 +12,7 @@ Singleton {
     }
 
     function relaunch() {
-        Hyprland.dispatch("exit");
+        Hyprland.dispatch("hl.dsp.exit()");
     }
 
     function restart() {

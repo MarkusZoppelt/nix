@@ -6,13 +6,13 @@
       general = {
         lock_cmd = "pgrep -x hyprlock || hyprlock";
         before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "hyprctl dispatch dpms on";
+        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
       };
       listener = [
         {
           timeout = 900;
-          "on-timeout" = "loginctl lock-session && hyprctl dispatch dpms off";
-          "on-resume" = "hyprctl dispatch dpms on";
+          "on-timeout" = "loginctl lock-session && hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
+          "on-resume" = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
         }
       ];
     };
