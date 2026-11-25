@@ -10,6 +10,8 @@
   programs.nushell = {
     enable = true;
     environmentVariables = config.home.sessionVariables;
+    # Already passed in above; don't load them a second time.
+    loadSessionVariables = false;
     # nu never sources /etc/profile, so login shells miss Nix bins and
     # macOS path_helper entries like /usr/local/bin (OrbStack docker).
     # /run/wrappers/bin must come first: NixOS sudo in sw/bin is not setuid.

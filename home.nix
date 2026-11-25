@@ -37,7 +37,7 @@ in
         llm.hunk
         llm.opencode2
       ]
-      ++ lib.optionals pkgs.stdenv.isLinux [
+      ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         (import ./lib/agent-usage.nix { inherit pkgs; })
       ];
   };
