@@ -76,9 +76,7 @@
             (
               { pkgs, ... }:
               let
-                # Unstable's recipe built against 26.05, so it doesn't pull in a
-                # second systemd. Use pkgs.hokum once it reaches a release.
-                hokumPkg = pkgs.callPackage "${nixpkgs-unstable}/pkgs/by-name/ho/hokum/package.nix" { };
+                hokumPkg = pkgs.hokum;
               in
               {
                 # Notification daemon, replaces Quickshell's

@@ -5,8 +5,7 @@
   ...
 }:
 let
-  # Needs a newer rustc than 26.05 ships
-  hex = pkgs.unstable.anomaly-hex;
+  hex = pkgs.anomaly-hex;
   supportDir = "${config.xdg.dataHome}/hex";
   target = config.wayland.systemd.target;
   # The target can come up before Hyprland's socket exists
