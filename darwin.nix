@@ -69,7 +69,7 @@
     enableStealthMode = true;
     blockAllIncoming = false;
     allowSigned = true;
-    allowSignedApp = false;
+    allowSignedApp = true;
   };
 
   security.pam.services.sudo_local.touchIdAuth = true;
