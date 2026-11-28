@@ -40,6 +40,8 @@
       "rd.systemd.show_status=auto"
       "nvidia_drm.fbdev=1"
       "pcie_aspm=off"
+      # The world regdomain disables 6 GHz, which the Steam Frame dongle needs.
+      "cfg80211.ieee80211_regdom=DE"
     ];
 
     kernel.sysctl."kernel.sysrq" = 176;
