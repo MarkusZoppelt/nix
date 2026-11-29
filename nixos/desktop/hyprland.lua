@@ -42,7 +42,10 @@ hl.config({
     vrr = 2, -- fullscreen only
   },
 
-  render = { direct_scanout = 2 }, -- games only
+  render = {
+    direct_scanout = 2, -- games only
+    cm_auto_hdr = 0, -- HDR video in fullscreen would modeset to 8-bit HDR and wash out
+  },
 
   xwayland = { force_zero_scaling = true },
 })
