@@ -69,6 +69,7 @@ Scope {
                 Sysinfo {}
                 Agents {}
                 Tray {}
+                Quiet {}
                 Seal {}
                 Power {}
             }
