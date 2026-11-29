@@ -7,6 +7,7 @@
     ./hyprpaper.nix
     ./quickshell.nix
     ./hex.nix
+    ./hokum.nix
   ];
 
   # Linger and the GDM greeter reach graphical-session.target before a display
