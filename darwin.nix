@@ -5,8 +5,6 @@
   system.stateVersion = 5;
   networking.hostName = "Alyx";
 
-  fonts.packages = with pkgs; [ monaspace ];
-
   # User configuration for Darwin
   users.users.${user} = {
     name = user;
