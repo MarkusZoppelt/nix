@@ -1,7 +1,6 @@
 { config, lib, ... }:
 {
-  # External commands otherwise complete as files only. The generated
-  # integration also rewrites PATH and defines get-env/set-env/unset-env.
+  # Completer is wired up below; the generated integration rewrites PATH.
   programs.carapace = {
     enable = true;
     enableNushellIntegration = false;
@@ -10,11 +9,8 @@
   programs.nushell = {
     enable = true;
     environmentVariables = config.home.sessionVariables;
-    # Already passed in above; don't load them a second time.
     loadSessionVariables = false;
-    # nu never sources /etc/profile, so login shells miss Nix bins and
-    # macOS path_helper entries like /usr/local/bin (OrbStack docker).
-    # /run/wrappers/bin must come first: NixOS sudo in sw/bin is not setuid.
+    # nu skips /etc/profile. /run/wrappers/bin first: sudo in sw/bin is not setuid.
     extraEnv = ''
       $env.PATH = (
         [
@@ -35,8 +31,7 @@
       highlight_resolved_externals = true;
       history.max_size = 9999999;
     };
-    # 0.112 passes a span list positionally. Newer nu passes a record when
-    # the closure parameter is named place (nushell #18791).
+    # nu 0.112 passes a span list, newer nu a record (nushell #18791).
     extraConfig = ''
       let carapace_completer = {|place|
         let spans = if ($place | describe) =~ "record" { $place.command } else { $place }

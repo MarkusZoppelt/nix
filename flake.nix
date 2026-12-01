@@ -18,7 +18,7 @@
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
     direnv-instant.url = "github:Mic92/direnv-instant";
-    # Needs the package token in /etc/nix/netrc until Rex's first public release
+    # No stable channel yet; switch to stable.tar.gz once it exists.
     rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
   };
 
@@ -49,7 +49,6 @@
           direnv-instant
           ;
       };
-      # pkgs.unstable, with the same config (allowUnfree) as pkgs
       unstable = {
         nixpkgs.overlays = [
           (final: prev: {
@@ -75,14 +74,11 @@
             ./hosts/NixOS/configuration.nix
             (
               { pkgs, ... }:
-              let
-                hokumPkg = pkgs.hokum;
-              in
               {
-                # Notification daemon, replaces Quickshell's
-                environment.systemPackages = [ hokumPkg ];
-                services.dbus.packages = [ hokumPkg ];
-                systemd.packages = [ hokumPkg ];
+                # Notification daemon
+                environment.systemPackages = [ pkgs.hokum ];
+                services.dbus.packages = [ pkgs.hokum ];
+                systemd.packages = [ pkgs.hokum ];
                 systemd.user.services.hokum = {
                   wantedBy = [ "graphical-session.target" ];
                   # GDM greeter also reaches graphical-session.target
@@ -121,15 +117,6 @@
             ./lib/nix-settings.nix
             unstable
             ./darwin.nix
-            {
-              nixpkgs.overlays = [
-                (final: prev: {
-                  direnv = prev.direnv.overrideAttrs (_: {
-                    doCheck = false;
-                  });
-                })
-              ];
-            }
             home-manager.darwinModules.home-manager
             {
               home-manager.useGlobalPkgs = true;

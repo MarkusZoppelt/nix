@@ -44,9 +44,6 @@ in
 
   imports = [
     direnv-instant.homeModules.direnv-instant
-    ./programs/btop.nix
-    ./programs/direnv.nix
-    ./programs/ghostty.nix
     ./programs/git.nix
     ./programs/jjui.nix
     ./programs/jujutsu.nix
@@ -57,11 +54,21 @@ in
   ];
 
   programs = {
+    btop = {
+      enable = true;
+      package =
+        if pkgs.stdenv.hostPlatform.isLinux then pkgs.btop.override { cudaSupport = true; } else pkgs.btop;
+      settings.color_theme = "tokyo-night";
+    };
+    direnv = {
+      enable = true;
+      enableNushellIntegration = true;
+      nix-direnv.enable = true;
+    };
     direnv-instant.enable = true;
     fd.enable = true;
     fzf.enable = true;
-    # gh doubles as git's credential helper for github.com, so HTTPS
-    # pushes/pulls work over remote sessions without 1Password.
+    # Also git's HTTPS credential helper, so remote sessions work without 1Password.
     gh = {
       enable = true;
       settings = {

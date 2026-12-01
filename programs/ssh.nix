@@ -12,8 +12,7 @@ let
       "${config.home.homeDirectory}/.1password/agent.sock";
 in
 {
-  # Use 1Password as the SSH agent in every shell, but keep a forwarded
-  # agent when this session is over SSH (home-manager 26.05 sshAuthSock).
+  # 1Password agent, but sshAuthSock keeps a forwarded agent over SSH.
   sshAuthSock.initialization = {
     bash = ''export SSH_AUTH_SOCK="${sock}"'';
     nushell = ''$env.SSH_AUTH_SOCK = "${sock}"'';

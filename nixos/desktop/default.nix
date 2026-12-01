@@ -17,6 +17,12 @@
   gtk.enable = true;
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
+  # Hyprland, Quickshell and $TERMINAL launch it.
+  programs.ghostty = {
+    enable = true;
+    settings.theme = "TokyoNight";
+  };
+
   services.hyprpolkitagent.enable = true;
 
   xdg.portal = {
