@@ -49,6 +49,7 @@ in
     ./programs/jujutsu.nix
     ./programs/neovim.nix
     ./programs/nushell.nix
+    ./programs/rex.nix
     ./programs/ssh.nix
     ./programs/starship.nix
   ];

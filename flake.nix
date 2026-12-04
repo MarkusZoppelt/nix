@@ -46,6 +46,7 @@
           colors
           llm-agents
           direnv-instant
+          rex
           ;
       };
       unstable = {
@@ -94,9 +95,7 @@
                 imports = [
                   ./home.nix
                   ./nixos/desktop
-                  rex.homeManagerModules.default
                 ];
-                programs.rex.enable = true;
                 services.rex = {
                   enable = true;
                   tailscale.enable = true;
