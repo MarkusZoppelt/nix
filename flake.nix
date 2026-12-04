@@ -18,8 +18,7 @@
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
     direnv-instant.url = "github:Mic92/direnv-instant";
-    # No stable channel yet; switch to stable.tar.gz once it exists.
-    rex.url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs =
