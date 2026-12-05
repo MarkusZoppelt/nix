@@ -20,7 +20,10 @@
   # Hyprland, Quickshell and $TERMINAL launch it.
   programs.ghostty = {
     enable = true;
-    settings.theme = "TokyoNight";
+    settings = {
+      theme = "TokyoNight";
+      font-family = "Monaspace Neon";
+    };
   };
 
   services.hyprpolkitagent.enable = true;

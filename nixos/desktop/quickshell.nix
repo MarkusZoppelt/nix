@@ -11,7 +11,7 @@ let
     qml.singleton (
       colors
       // {
-        font = "DejaVu Sans Mono";
+        font = "Monaspace Neon NF";
         radius = 5;
         pad = 12;
         barHeight = 45;

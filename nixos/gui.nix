@@ -4,6 +4,8 @@
 
   hardware.graphics.enable = true;
 
+  fonts.packages = with pkgs; [ monaspace ];
+
   environment = {
     systemPackages = with pkgs; [
       _1password-gui
