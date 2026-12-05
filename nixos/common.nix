@@ -48,7 +48,7 @@
   ### SERVICES ###
   services = {
     openssh = {
-      enable = true;
+      enable = false;
       settings = {
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
