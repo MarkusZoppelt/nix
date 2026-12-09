@@ -15,6 +15,7 @@ in
 
     sessionPath = [
       "$HOME/.local/bin"
+      "$HOME/.opencode/bin"
     ];
     sessionVariables = {
       LANG = "en_US.UTF-8";
@@ -33,11 +34,12 @@ in
         tea
       ]
       ++ [
-        llm.claude-code
         llm.hunk
-        llm.opencode2
       ]
       ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+        # Installed by hand on Darwin so they can self-update.
+        llm.claude-code
+        llm.opencode2
         (import ./lib/agent-usage.nix { inherit pkgs; })
       ];
   };

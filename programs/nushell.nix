@@ -11,10 +11,14 @@
     environmentVariables = config.home.sessionVariables;
     loadSessionVariables = false;
     # nu skips /etc/profile. /run/wrappers/bin first: sudo in sw/bin is not setuid.
+    # home.sessionPath is not applied with loadSessionVariables off, so add it here.
     extraEnv = ''
       $env.PATH = (
         [
           "/run/wrappers/bin"
+        ]
+        ++ (${builtins.toJSON config.home.sessionPath} | each { str replace '$HOME' $env.HOME })
+        ++ [
           $"($env.HOME)/.nix-profile/bin"
           $"/etc/profiles/per-user/($env.USER? | default "")/bin"
           "/run/current-system/sw/bin"
