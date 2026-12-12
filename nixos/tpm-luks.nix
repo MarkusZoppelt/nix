@@ -4,14 +4,15 @@
   ...
 }:
 let
-  # Firmware image, Secure Boot policy (including dbx), kernel cmdline.
-  # Not PCR 11: a newly signed UKI with the same cmdline must still unlock.
+  # Firmware image, Secure Boot policy (including dbx), boot input from outside
+  # the signed image (zero here: lanzaboote embeds the cmdline).
+  # Not PCR 11: a newly signed UKI must still unlock.
   pcrs = "0+7+12";
   devices = config.tpmLuks.devices;
 in
 {
   options.tpmLuks = {
-    enable = lib.mkEnableOption "TPM2 automatic LUKS unlock bound to PCRs ${pcrs} (firmware + Secure Boot state + kernel cmdline)";
+    enable = lib.mkEnableOption "TPM2 automatic LUKS unlock bound to PCRs ${pcrs} (firmware + Secure Boot state + external boot input)";
     devices = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
