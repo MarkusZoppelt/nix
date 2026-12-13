@@ -19,6 +19,7 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     direnv-instant.url = "github:Mic92/direnv-instant";
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    hex.url = "github:anomalyco/hex";
   };
 
   outputs =
@@ -32,6 +33,7 @@
       llm-agents,
       direnv-instant,
       rex,
+      hex,
     }:
     let
       user = "mz";
@@ -47,6 +49,7 @@
           llm-agents
           direnv-instant
           rex
+          hex
           ;
       };
       unstable = {

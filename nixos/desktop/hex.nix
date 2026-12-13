@@ -2,10 +2,11 @@
   config,
   lib,
   pkgs,
+  hex,
   ...
 }:
 let
-  hex = pkgs.anomaly-hex;
+  hexPkg = hex.packages.${pkgs.stdenv.hostPlatform.system}.default;
   supportDir = "${config.xdg.dataHome}/hex";
   target = config.wayland.systemd.target;
   # The target can come up before Hyprland's socket exists
@@ -19,7 +20,7 @@ let
   '';
 in
 {
-  home.packages = [ hex ];
+  home.packages = [ hexPkg ];
 
   systemd.user.services.hex = {
     Unit = {
@@ -31,7 +32,7 @@ in
       Type = "notify";
       NotifyAccess = "main";
       ExecStartPre = "${waitForWayland}";
-      ExecStart = "${lib.getExe hex} service";
+      ExecStart = "${lib.getExe hexPkg} service";
       Environment = [ "HEX_APPLICATION_SUPPORT_DIR=${supportDir}" ];
       EnvironmentFile = "-${supportDir}/session.env";
       TimeoutStartSec = 35;
