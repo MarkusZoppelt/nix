@@ -18,7 +18,6 @@
       mumble
       nautilus
       spotify
-      teamspeak6-client
       wiremix
       wl-clipboard
       wtype
@@ -34,7 +33,6 @@
   };
 
   programs = {
-    ausweisapp.enable = true;
     dconf.enable = true;
     hyprland.enable = true;
     hyprlock.enable = true;
