@@ -16,10 +16,17 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # No follows: its own nixpkgs keeps cache.numtide.com hits
     llm-agents.url = "github:numtide/llm-agents.nix";
-    direnv-instant.url = "github:Mic92/direnv-instant";
+    direnv-instant = {
+      url = "github:Mic92/direnv-instant";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
-    hex.url = "github:anomalyco/hex";
+    hex = {
+      url = "github:anomalyco/hex";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
