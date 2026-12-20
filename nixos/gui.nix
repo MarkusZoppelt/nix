@@ -15,7 +15,7 @@
       })
       gnome-session
       hyprshot
-      mumble
+      (mumble.override { speexdsp = speexdsp.override { withFftw3 = false; }; })
       nautilus
       spotify
       wiremix
