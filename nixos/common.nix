@@ -57,5 +57,6 @@
     };
     fwupd.enable = true;
     tailscale.enable = true;
+    pcscd.enable = true;
   };
 }
