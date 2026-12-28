@@ -26,4 +26,11 @@ in
       source = link "skills/${name}";
     }
   );
+
+  # Without the repo the links dangle silently.
+  home.activation.checkAgents = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if [[ ! -e "$HOME/.agents/AGENTS.md" ]]; then
+      warnEcho "~/.agents is missing, so agents have no rules or skills. Clone it before running 'rex skill setup'."
+    fi
+  '';
 }
