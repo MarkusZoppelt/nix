@@ -7,6 +7,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./rust.nix
     ../../nixos/secure-boot.nix
     ../../nixos/tpm-luks.nix
     ../../nixos/gui.nix
