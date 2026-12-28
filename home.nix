@@ -46,6 +46,7 @@ in
 
   imports = [
     direnv-instant.homeModules.direnv-instant
+    ./programs/agents.nix
     ./programs/git.nix
     ./programs/jjui.nix
     ./programs/jujutsu.nix

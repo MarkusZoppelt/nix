@@ -1,5 +1,11 @@
 # Nix configuration
 
+## Agent setup
+
+- The rules and skills for Claude Code and OpenCode live in `~/.agents`, a
+  private repo. `programs/agents.nix` only links them. This repo is public, so
+  do not copy them here.
+
 ## Rebuilding
 
 - Use `nh` to build and switch, not `nixos-rebuild` or `darwin-rebuild`.
