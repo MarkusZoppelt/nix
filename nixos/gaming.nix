@@ -27,6 +27,8 @@
         };
       };
 
+      users.users.${user}.extraGroups = [ "gamemode" ];
+
       # uhid: DualSense (DS5) gamepad emulation
       boot.kernelModules = [ "uhid" ];
 
