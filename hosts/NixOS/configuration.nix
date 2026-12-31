@@ -81,6 +81,12 @@
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
+      # After a driver update, nvidia-smi cannot talk to the old kernel module
+      # until the next reboot. Skip instead of failing the whole switch.
+      ExecCondition = pkgs.writeShellScript "nvidia-driver-matches" ''
+        loaded=/sys/module/nvidia/version
+        [ ! -e "$loaded" ] || [ "$(< "$loaded")" = "${config.hardware.nvidia.package.version}" ]
+      '';
       ExecStart = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi -pl 350";
     };
   };
