@@ -23,10 +23,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
-    hex = {
-      url = "github:anomalyco/hex";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -40,7 +36,6 @@
       llm-agents,
       direnv-instant,
       rex,
-      hex,
     }:
     let
       user = "mz";
@@ -56,7 +51,6 @@
           llm-agents
           direnv-instant
           rex
-          hex
           ;
       };
       unstable = {
