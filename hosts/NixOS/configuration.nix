@@ -73,6 +73,11 @@
     moduleParams.nvidia.NVreg_EnableResizableBar = 1;
   };
 
+  # After a driver update, the new NVIDIA tools cannot talk to the old kernel
+  # module until the next reboot. Skip instead of failing the whole switch.
+  systemd.services.nvidia-persistenced.serviceConfig.ExecCondition =
+    "${pkgs.gnugrep}/bin/grep -qxF ${config.hardware.nvidia.package.version} /sys/module/nvidia/version";
+
   systemd.services.nvidia-power-limit = {
     description = "NVIDIA power limit to VBIOS maximum";
     wantedBy = [ "multi-user.target" ];
@@ -81,12 +86,7 @@
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
-      # After a driver update, nvidia-smi cannot talk to the old kernel module
-      # until the next reboot. Skip instead of failing the whole switch.
-      ExecCondition = pkgs.writeShellScript "nvidia-driver-matches" ''
-        loaded=/sys/module/nvidia/version
-        [ ! -e "$loaded" ] || [ "$(< "$loaded")" = "${config.hardware.nvidia.package.version}" ]
-      '';
+      ExecCondition = config.systemd.services.nvidia-persistenced.serviceConfig.ExecCondition;
       ExecStart = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi -pl 350";
     };
   };
